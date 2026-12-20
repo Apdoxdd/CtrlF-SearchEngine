@@ -1,11 +1,15 @@
 /* ==========================================================
-   layout.css  -  surfaces (grid look), bands, desktop icons,
-   status bar (with the clock), icon slots
+   layout.css  -  surfaces (grid look), bands, status bar
+   (with the clock), icon slots
    Shared by every page.
    ========================================================== */
 
 :root {
-    --icons-gutter: 96px;    /* space reserved on the right for desktop icons */
+    /* Space at the right edge of the page content, the same as the left.
+       (It used to leave room for the desktop icons, which are gone; the
+       name stays so the other files that use it keep working.) */
+    --icons-gutter: var(--space-5);
+
     --content-max:  1120px;  /* widest the page content gets */
 }
 
@@ -63,7 +67,7 @@
     flex: 1;
 }
 
-/* Keeps content in a centered column that clears the desktop icons. */
+/* Keeps content in a centered column. */
 .band__inner {
     width: 100%;
     max-width: calc(var(--content-max) + var(--space-5) + var(--icons-gutter));
@@ -105,47 +109,8 @@
         var(--space-5);
 }
 
-/* ---------- Desktop icons (right edge) ---------- */
-.desk-icons {
-    position: fixed;
-    right: var(--space-3);
-    bottom: calc(var(--footer-height) + var(--space-4));
-    z-index: 50;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-4);
-    width: 80px;
-    user-select: none;
-}
-
-.desk-icon {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-1);
-    width: 100%;
-    padding: var(--space-1);
-
-    border: 0;
-    background: transparent;
-    font-size: var(--text-sm);
-    text-align: center;
-}
-
-.desk-icon__label {
-    padding: 0 var(--space-1);
-}
-
-/* Classic Mac: selected icon gets an inverted label. */
-.desk-icon.is-selected .desk-icon__label {
-    background: var(--ink);
-    color: var(--paper);
-}
-
 /* ---------- Status bar (footer) ----------
-   Text on the left; clock and small icons on the right. */
+   Text on the left; the clock on the right. */
 .statusbar {
     position: fixed;
     left: 0;
@@ -165,21 +130,9 @@
     user-select: none;
 }
 
-.statusbar__right {
-    display: flex;
-    align-items: center;
-    gap: var(--space-4);
-}
-
 /* The clock keeps the look it had in the old menu bar. */
 .statusbar__clock {
     font-size: var(--text-md);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
-}
-
-.statusbar__icons {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
 }

@@ -9,7 +9,8 @@
 //   </section>
 //
 // Each link gets an icon: github.com -> "github", linkedin.com -> "linkedin",
-// anything else -> "globe" (files in assets/icons/).
+// anything else -> "globe" (files in assets/icons/). The rules for that live
+// in link-utils.js, which must be loaded before this file.
 //
 // Clicking a link opens it in the system browser (desktop app) or in a
 // new tab (plain browser). The file is read again whenever the window
@@ -34,52 +35,9 @@
     }
 
 
-    // Which icon belongs to a link.
-    function iconFor(url) {
-
-        let host = "";
-
-        try {
-            host = new URL(url).hostname.toLowerCase();
-        } catch (error) {
-            return "globe";
-        }
-
-        if (host === "github.com" || host.endsWith(".github.com")) {
-            return "github";
-        }
-
-        if (host === "linkedin.com" || host.endsWith(".linkedin.com") || host === "lnkd.in") {
-            return "linkedin";
-        }
-
-        return "globe";
-    }
-
-
-    // "https://www.example.com/a/b" -> "example.com/a/b"
-    function shortAddress(url) {
-
-        try {
-            const parsed = new URL(url);
-            const path = parsed.pathname === "/" ? "" : parsed.pathname;
-
-            return parsed.hostname.replace(/^www\./, "") + path;
-        } catch (error) {
-            return url;
-        }
-    }
-
-
-    function isUsable(link) {
-
-        return Boolean(link)
-            && typeof link.url === "string"
-            && /^https?:\/\//i.test(link.url);
-    }
-
-
     function mount(panel) {
+
+        const utils = window.CrowLinkUtils;
 
         const body = panel.querySelector(".window__body");
 
@@ -103,13 +61,7 @@
 
             const item = el("li", "links__item");
 
-            const label = (typeof link.title === "string" && link.title)
-                ? link.title
-                : shortAddress(link.url);
-
-            const description = (typeof link.description === "string" && link.description)
-                ? link.description
-                : shortAddress(link.url);
+            const label = utils.labelOf(link);
 
             const anchor = el("a", "links__title", label);
             anchor.href = link.url;
@@ -118,9 +70,9 @@
             anchor.title = `${label}\n${link.url}`;
 
             const text = el("div", "links__text");
-            text.append(anchor, el("p", "links__desc", description));
+            text.append(anchor, el("p", "links__desc", utils.descriptionOf(link)));
 
-            item.append(window.CrowIcon.create(iconFor(link.url), "link"), text);
+            item.append(window.CrowIcon.create(utils.iconFor(link.url), "link"), text);
 
             return item;
         }
@@ -148,7 +100,7 @@
                 return;
             }
 
-            const links = (response.links || []).filter(isUsable);
+            const links = (response.links || []).filter(utils.isUsable);
 
             if (links.length === 0) {
                 root.appendChild(note(

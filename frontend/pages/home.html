@@ -14,14 +14,17 @@
     <link rel="stylesheet" href="../css/home.css">
 
     <!-- Load order matters: icon.js first; api.js before everything that
-         uses CrowAPI; history.js before history-panel.js;
+         uses CrowAPI; link-utils.js before links-panel.js and lucky.js;
+         dialog.js before lucky.js; history.js before history-panel.js;
          crawler-state.js before crawler-toggle.js; search-bar.js and
          dialog.js before home.js -->
     <script src="../js/components/icon.js" defer></script>
-    <script src="../js/components/menubar.js" defer></script>
+    <script src="../js/components/statusbar.js" defer></script>
     <script src="../js/components/search-bar.js" defer></script>
     <script src="../js/components/dialog.js" defer></script>
     <script src="../js/api.js" defer></script>
+    <script src="../js/components/link-utils.js" defer></script>
+    <script src="../js/components/lucky.js" defer></script>
     <script src="../js/components/history.js" defer></script>
     <script src="../js/components/history-panel.js" defer></script>
     <script src="../js/components/links-panel.js" defer></script>

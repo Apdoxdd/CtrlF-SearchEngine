@@ -1,0 +1,54 @@
+{
+  "links": [
+    {
+      "title": "Classic Windows Experience",
+      "url": "https://windows93.net/",
+      "description": "Click on the friendly dolphine."
+    },
+    {
+      "title": "Map Of The Whole Internet",
+      "url": "internet-map.net",
+      "description": "What the crawler sees everyday."
+    },
+    {
+      "title": "Zoom Quilt",
+      "url": "https://zoomquilt.org/",
+      "description": "Something good is waiting for you at the last zoom."
+    },
+    {
+      "title": "Infinte Mac",
+      "url": "https://infinitemac.org/",
+      "description": "Mac around the years"
+    },
+    {
+      "title": "Akinator",
+      "url": "https://en.akinator.com/game",
+      "description": "Whats on your mind?"
+    },
+    {
+      "title": "Hacker News",
+      "url": "https://news.ycombinator.com/",
+      "description": "Tech news and discussion."
+    },
+    {
+      "title": "A random Wikipedia article",
+      "url": "https://en.wikipedia.org/wiki/Special:Random",
+      "description": "A different page every time."
+    },
+    {
+      "title": "Project Gutenberg",
+      "url": "https://www.gutenberg.org/",
+      "description": "Free books that are out of copyright."
+    },
+    {
+      "title": "MIT OpenCourseWare",
+      "url": "https://ocw.mit.edu/",
+      "description": "Free course material from MIT."
+    },
+    {
+      "title": "NASA Image of the Day",
+      "url": "https://www.nasa.gov/image-of-the-day/",
+      "description": "A new picture from space every day."
+    }
+  ]
+}

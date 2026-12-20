@@ -11,6 +11,7 @@
 //   CrowAPI.historyClear()       -> { success } or null
 //   CrowAPI.linksList()          -> { success, links: [{ title, url, description }],
 //                                     skipped, path, error? } or null
+//   CrowAPI.luckyList()          -> the same, from frontend/data/lucky.json
 
 (function () {
     "use strict";
@@ -33,6 +34,39 @@
         }
 
         return parseResponse(await window[name](...args));
+    }
+
+
+    // A list of links kept in a JSON file. The desktop app reads the file;
+    // a plain browser tries to fetch it (this only works over http).
+    // Resolves to null when neither is possible.
+    async function readLinkFile(nativeName, fallbackUrl, shownPath) {
+
+        const native = await callNative(nativeName);
+
+        if (native !== null) {
+            return native;
+        }
+
+        try {
+            const response = await fetch(fallbackUrl, { cache: "no-store" });
+
+            if (!response.ok) {
+                return null;
+            }
+
+            const data = await response.json();
+            const list = Array.isArray(data) ? data : data.links;
+
+            return {
+                success: true,
+                links: Array.isArray(list) ? list : [],
+                skipped: 0,
+                path: shownPath
+            };
+        } catch (error) {
+            return null;
+        }
     }
 
 
@@ -102,37 +136,21 @@
         },
 
 
-        // The links for the "Trending & Popular Results" window
-        // (frontend/data/links.json). Resolves to null when nothing can
-        // supply them (a plain browser that is not served over http).
+        // The links for the "Trending & Popular Results" window.
         async linksList() {
 
-            const native = await callNative("crowLinksList");
+            return readLinkFile(
+                "crowLinksList", "../data/links.json", "frontend/data/links.json"
+            );
+        },
 
-            if (native !== null) {
-                return native;
-            }
 
-            // Browser preview: only works when the page is served over http.
-            try {
-                const response = await fetch("../data/links.json", { cache: "no-store" });
+        // The pool of links that Lucky Find picks from.
+        async luckyList() {
 
-                if (!response.ok) {
-                    return null;
-                }
-
-                const data = await response.json();
-                const list = Array.isArray(data) ? data : data.links;
-
-                return {
-                    success: true,
-                    links: Array.isArray(list) ? list : [],
-                    skipped: 0,
-                    path: "frontend/data/links.json"
-                };
-            } catch (error) {
-                return null;
-            }
+            return readLinkFile(
+                "crowLuckyList", "../data/lucky.json", "frontend/data/lucky.json"
+            );
         }
 
     };

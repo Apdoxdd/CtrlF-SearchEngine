@@ -1,5 +1,6 @@
 /* ==========================================================
-   dialog.css  -  Mac-style alert box (built by js/components/dialog.js)
+   dialog.css  -  Mac-style dialog boxes (built by js/components/dialog.js),
+   the Lucky Find list inside one, and the clickable "Lucky Find" caption
    ========================================================== */
 
 /* Dimmed page behind the box: the classic dotted dither. */
@@ -21,7 +22,12 @@
 .dialog {
     width: 440px;
     max-width: 100%;
+    max-height: 100%;
     box-shadow: 5px 5px 0 var(--ink);
+}
+
+.dialog--wide {
+    width: 600px;
 }
 
 .dialog .window__box {
@@ -33,7 +39,7 @@
     flex-direction: column;
     gap: var(--space-5);
     padding: var(--space-5);
-    overflow: visible;
+    overflow: auto;
 }
 
 .dialog__content {
@@ -67,8 +73,75 @@
 .dialog__buttons {
     display: flex;
     justify-content: flex-end;
+    gap: var(--space-3);
 }
 
 .dialog__buttons .btn {
     min-width: 96px;
+}
+
+/* ---------- Lucky Find: the 3 links ---------- */
+.lucky {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.lucky__list {
+    border: var(--border);
+    border-radius: 6px;
+}
+
+.lucky__item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3);
+}
+
+.lucky__item + .lucky__item {
+    border-top: var(--border-thin);
+}
+
+.lucky__item .icon-slot {
+    flex: none;
+    width: 36px;
+    height: 36px;
+}
+
+.lucky__text {
+    flex: 1;
+    min-width: 0;
+}
+
+.lucky__title {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: top;
+
+    font-size: var(--text-lg);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.lucky__desc {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--text-sm);
+}
+
+/* ---------- "Lucky Find" caption under ENTER (results page) ---------- */
+button.searchbar__caption {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+button.searchbar__caption:hover {
+    text-decoration: underline;
 }

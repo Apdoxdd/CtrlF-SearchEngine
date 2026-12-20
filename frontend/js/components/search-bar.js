@@ -8,8 +8,9 @@
 // The input always gets id="query-input" so home.js / results.js
 // keep working unchanged.
 //
-// "Lucky Find" (home variant) fires a "crow:lucky" event on the form
-// with the query in event.detail.query. Nothing listens to it yet.
+// "Lucky Find" (the button on the home page, the caption under ENTER on the
+// results page) does not use what was typed. It announces itself with a
+// "crow:lucky" event on the document, and js/components/lucky.js does the rest.
 
 (function () {
     "use strict";
@@ -25,6 +26,10 @@
         const b = el("button", `btn ${className}`.trim(), label);
         b.type = type;
         return b;
+    }
+
+    function startLucky() {
+        document.dispatchEvent(new CustomEvent("crow:lucky"));
     }
 
     function mount(form) {
@@ -53,11 +58,7 @@
             const search = button("Search", "btn--default", "submit");
 
             const lucky = button("Lucky Find", "", "button");
-            lucky.addEventListener("click", () => {
-                const query = input.value.trim();
-                if (!query) { return; }
-                form.dispatchEvent(new CustomEvent("crow:lucky", { detail: { query } }));
-            });
+            lucky.addEventListener("click", startLucky);
 
             form.append(search, lucky);
 
@@ -65,10 +66,14 @@
 
         } else {
 
+            const caption = el("button", "searchbar__caption", "Lucky Find");
+            caption.type = "button";
+            caption.addEventListener("click", startLucky);
+
             const wrap = el("div", "searchbar__enter");
             wrap.append(
                 button("ENTER ↵", "btn--default btn--enter", "submit"),
-                el("span", "searchbar__caption", "Lucky Find")
+                caption
             );
 
             form.appendChild(wrap);

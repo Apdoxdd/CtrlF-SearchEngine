@@ -41,8 +41,8 @@ namespace
     constexpr std::size_t kMaxHistory = 200;
     constexpr std::size_t kMaxQueryLength = 500;   // bytes
 
-    // Trending links (frontend/data/links.json) limits.
-    constexpr std::size_t kMaxLinks = 200;
+    // Link files (links.json, lucky.json) limits.
+    constexpr std::size_t kMaxLinks = 1000;
     constexpr std::size_t kMaxTitleLength = 200;          // bytes
     constexpr std::size_t kMaxDescriptionLength = 300;    // bytes
 
@@ -357,8 +357,11 @@ namespace
     }
 
 
-    // ---------- Trending links ----------
-    // frontend/data/links.json, edited by hand:
+    // ---------- Link files ----------
+    // Two files, edited by hand, in frontend/data/:
+    //   links.json  the "Trending & Popular Results" window
+    //   lucky.json  the pool that Lucky Find picks 3 links from
+    // Both look like:
     //   { "links": [ { "title": "...", "url": "https://...", "description": "..." } ] }
     // (a bare [ ... ] list also works). Only "url" is required.
 
@@ -366,6 +369,13 @@ namespace
     {
         return std::filesystem::path(CROW_SOURCE_DIR)
              / "frontend" / "data" / "links.json";
+    }
+
+
+    std::filesystem::path luckyPath()
+    {
+        return std::filesystem::path(CROW_SOURCE_DIR)
+             / "frontend" / "data" / "lucky.json";
     }
 
 
@@ -381,10 +391,12 @@ namespace
     }
 
 
-    // Reads links.json. The file is read on every call, so edits show up
+    // Reads one link file. The file is read on every call, so edits show up
     // without restarting the app.
     json readLinks(const std::filesystem::path& path)
     {
+        const std::string name = path.filename().string();
+
         json response;
 
         response["path"] = path.string();
@@ -394,7 +406,7 @@ namespace
         if (!file)
         {
             response["success"] = false;
-            response["error"] = "links.json was not found.";
+            response["error"] = name + " was not found.";
             return response;
         }
 
@@ -407,7 +419,7 @@ namespace
         catch (const json::parse_error& e)
         {
             response["success"] = false;
-            response["error"] = std::string("links.json has a mistake: ") + e.what();
+            response["error"] = name + " has a mistake: " + e.what();
             return response;
         }
 
@@ -425,7 +437,7 @@ namespace
         if (list == nullptr)
         {
             response["success"] = false;
-            response["error"] = "links.json must contain a \"links\" list.";
+            response["error"] = name + " must contain a \"links\" list.";
             return response;
         }
 
@@ -763,6 +775,21 @@ void registerBindings(webview::webview& w, engine& eng)
         try
         {
             return toJsonString(readLinks(linksPath()));
+        }
+        catch (const std::exception& e)
+        {
+            return toJsonString(failure(e));
+        }
+    });
+
+
+    // ---------- Lucky Find pool (frontend/data/lucky.json) ----------
+    // The 3 random links are picked in JavaScript from this list.
+    w.bind("crowLuckyList", [](const std::string&) -> std::string
+    {
+        try
+        {
+            return toJsonString(readLinks(luckyPath()));
         }
         catch (const std::exception& e)
         {
