@@ -3,18 +3,21 @@
 #include <string>
 #include <vector>
 
-struct Posting {
+struct Posting                               // A single document that contains the term t, the weight of the term in the document, and where in the document it occurs.  
+{
     unsigned int doc_id;
-    double weight;                           // Precomputed 1.0 + std::log10(positions.size(). i.e. number of documents in the dictionary that contatins the term t)
-    std::vector<unsigned int> positions;     // Where in the document the term occurs
+    double weight;                           // Precomputed 1.0 + std::log10(positions.size()).
+    std::vector<unsigned int> positions;     // Where in the document does the term occur.
 };
 
-struct PostingList {
+struct PostingList                           // A list of Postings for every term in the query. The result of the inverted index lookup for a single term.
+{                         
     std::string term;       
     std::vector<Posting> postings;     
 };
 
-struct DocumentMeta {
+struct DocumentMeta 
+{
     std::string url;
     std::string title;
     double l2_norm = 0.0;              // Precomputed for CosineScore
@@ -22,7 +25,8 @@ struct DocumentMeta {
     unsigned int doc_id = 0;           
 };
 
-struct ScoredDoc {
+struct ScoredDoc                       // A document with a score, used for ranking results. 
+{
     unsigned int doc_id;
     double score;
     
@@ -47,8 +51,8 @@ class Ranker
         double queryNorm_ = 0.0;                         // |V(q)|
 
         // Per-document scoring 
-        double cosineScore(unsigned int doc_id) const;
-        double pageRankScore(unsigned int doc_id) const;
+        double cosineScore   (unsigned int doc_id) const;
+        double pageRankScore (unsigned int doc_id) const;
         double proximityScore(unsigned int doc_id) const;
 
         unsigned int getRank(const std::map<unsigned int, double>& scores, unsigned int doc_id) const;
@@ -57,7 +61,6 @@ class Ranker
     public:
 
         const std::vector<DocumentMeta>& documentMeta_;
-
 
         // Constructor that needs the matched posting lists and document metadata to compute scores
         Ranker(const std::vector<PostingList>& matchedLists, const std::vector<DocumentMeta>& documentMeta);

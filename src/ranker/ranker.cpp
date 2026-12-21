@@ -1,7 +1,5 @@
 #include "ranker.hpp"
 #include <cmath>
-#include <cstdint>
-#include <cmath>
 
 #include <algorithm>
 #include <vector>
@@ -33,7 +31,7 @@ Ranker::Ranker(
 }
 
 
-double Ranker::cosineScore(uint32_t doc_id) const
+double Ranker::cosineScore(unsigned int doc_id) const
 {
     if (doc_id >= documentMeta_.size() || queryNorm_ == 0.0 ||
         documentMeta_[doc_id].l2_norm == 0.0)
@@ -80,15 +78,14 @@ unsigned int Ranker::getRank(const std::map<unsigned int, double>& scores, unsig
     return rank;
 }
 
-
 std::vector<ScoredDoc> Ranker::rankTopK(int k) const
 {
-    std::set<unsigned int> doc_ids;
+    std::map<unsigned int, unsigned int> doc_ids;   //Key is doc_id and value is number of occurances
     for(int i=0; i<matchedLists_.size(); i++)
     {
         for(int j = 0; j<matchedLists_[i].postings.size(); j++)
         {
-            doc_ids.insert(matchedLists_[i].postings[j].doc_id);
+            ++doc_ids[matchedLists_[i].postings[j].doc_id];
         }
     }
 
@@ -96,39 +93,52 @@ std::vector<ScoredDoc> Ranker::rankTopK(int k) const
     std::map<unsigned int, double>  pageRankRanking;
     std::map<unsigned int, double>  proximityRanking;
 
-    for(std::set<unsigned int>::const_iterator it = doc_ids.begin(); it != doc_ids.end(); ++it)
+    for(std::map<unsigned int, unsigned int>::const_iterator it = doc_ids.begin(); it != doc_ids.end(); ++it)
     {
-        cosineRanking.emplace(*it, cosineScore(*it));
-        pageRankRanking.emplace(*it, pageRankScore(*it));
-        proximityRanking.emplace(*it, proximityScore(*it));
+        cosineRanking.emplace(it->first, cosineScore(it->first));
+        pageRankRanking.emplace(it->first, pageRankScore(it->first));
+        proximityRanking.emplace(it->first, proximityScore(it->first));
     }
 
     std::map<unsigned int, double> finalRanking;
-    for (std::set<unsigned int>::const_iterator it = doc_ids.begin(); it != doc_ids.end(); ++it)
+    for (std::map<unsigned int, unsigned int>::const_iterator it = doc_ids.begin(); it != doc_ids.end(); ++it)
     {
         double finalScore = 0.0;
 
-        if (cosineRanking[*it] > 0.0)
-            finalScore += 1.0 / (RRF_K + getRank(cosineRanking, *it));
+        if (cosineRanking[it->first] > 0.0)
+            finalScore += 1.0 / (RRF_K + getRank(cosineRanking, it->first));
 
-        if (pageRankRanking[*it] > 0.0)
-            finalScore += 1.0 / (RRF_K + getRank(pageRankRanking, *it));
+        if (pageRankRanking[it->first] > 0.0)
+            finalScore += 0.05 / (RRF_K + getRank(pageRankRanking, it->first));
 
-        if (proximityRanking[*it] > 0.0)
-            finalScore += 1.0 / (RRF_K + getRank(proximityRanking, *it));
+        if (proximityRanking[it->first] > 0.0)
+            finalScore += 1.0 / (RRF_K + getRank(proximityRanking, it->first));
 
-        finalRanking.emplace(*it, finalScore);
+        finalRanking.emplace(it->first, finalScore);
     }
-    
+    int maxOccurance = 1;
+    for(std::map<unsigned int, unsigned int>::const_iterator it = doc_ids.begin(); it != doc_ids.end(); ++it)
+    {
+        if(it->second > maxOccurance)
+            maxOccurance = it -> second;  
+    }
     std::vector<ScoredDoc> results;
-    for (std::map<unsigned int, double>::const_iterator it = finalRanking.begin(); it != finalRanking.end(); ++it)
+    while (results.size() < static_cast<size_t>(k) && maxOccurance > 0)
     {
-        results.push_back({it->first, it->second});
+        std::vector<ScoredDoc> bucket;
+        for (std::map<unsigned int, unsigned int>::const_iterator it2 = doc_ids.begin(); it2 != doc_ids.end(); ++it2)
+        {
+            if (it2->second == maxOccurance)
+                bucket.push_back({it2->first, finalRanking[it2->first]});
+        }
+
+        std::sort(bucket.begin(), bucket.end()); // keeps best scores in this tier first
+
+        for (size_t i = 0; i < bucket.size() && results.size() < static_cast<size_t>(k); ++i)
+            results.push_back(bucket[i]);
+
+        maxOccurance--;
     }
-    std::sort(results.begin(), results.end());
-    if (results.size() > static_cast<size_t>(k))
-    {
-        results.resize(static_cast<size_t>(k));
-    }
+
     return results;
 }
