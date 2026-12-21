@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crow Search Engine</title>
+
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/scrollbar.css">
+    <link rel="stylesheet" href="../css/dialog.css">
+    <link rel="stylesheet" href="../css/home.css">
+
+    <!-- Load order matters: icon.js first; api.js before everything that
+         uses CrowAPI; link-utils.js before links-panel.js and lucky.js;
+         dialog.js before lucky.js; history.js before history-panel.js;
+         crawler-state.js before crawler-toggle.js; search-bar.js and
+         dialog.js before home.js -->
+    <script src="../js/components/icon.js" defer></script>
+    <script src="../js/components/statusbar.js" defer></script>
+    <script src="../js/components/search-bar.js" defer></script>
+    <script src="../js/components/dialog.js" defer></script>
+    <script src="../js/api.js" defer></script>
+    <script src="../js/components/link-utils.js" defer></script>
+    <script src="../js/components/lucky.js" defer></script>
+    <script src="../js/components/history.js" defer></script>
+    <script src="../js/components/history-panel.js" defer></script>
+    <script src="../js/components/links-panel.js" defer></script>
+    <script src="../js/components/crawler-state.js" defer></script>
+    <script src="../js/components/crawler-toggle.js" defer></script>
+    <script src="../js/home.js" defer></script>
+</head>
+
+<body>
+
+    <main class="stage home">
+
+        <!-- Band 1: header, plain white (no grid) -->
+        <header class="band surface-plain band--header">
+            <div class="band__inner">
+                <div class="home-header">
+                    <span data-icon="mac-face" data-size="xl"></span>
+                    <h1 class="home-title">CTRL-F</h1>
+                </div>
+            </div>
+        </header>
+
+        <!-- Band 2: tabs on a grey grid. Web is the default; AI Overview is not built yet. -->
+        <div class="band surface-tint band--tabs">
+            <div class="band__inner">
+                <nav class="tabs" aria-label="Search type">
+                    <button type="button" class="tab is-active" aria-selected="true">Web</button>
+                    <button type="button" class="tab" aria-selected="false" id="ai-overview-tab">AI Overview</button>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Band 3: search on a white grid -->
+        <section class="band surface-grid band--search">
+            <div class="band__inner">
+                <div class="home-search">
+
+                    <form id="search-form" data-variant="home"></form>
+
+                    <!-- Tip: a picture box in front of a speech box -->
+                    <div class="tip">
+                        <span class="tip__avatar">
+                            <span data-icon="avatar" data-size="lg"></span>
+                        </span>
+                        <div class="tip__bubble">
+                            <p class="tip__title">Crow sez…</p>
+                            <p>Just search, it's that simple.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Band 4: the desktop, a grey grid that fills down to the footer -->
+        <div class="band surface-tint band--panels band--fill">
+            <div class="band__inner">
+                <div class="home-panels">
+
+                    <!-- History: past searches (built by history-panel.js) -->
+                    <section id="history-panel" class="window">
+                        <header class="window__titlebar">
+                            <span class="window__box"></span>
+                            <h2 class="window__title">History</h2>
+                            <span class="window__box window__box--zoom"></span>
+                        </header>
+                        <div class="window__body"></div>
+                    </section>
+
+                    <!-- Trending & Popular Results: the links in frontend/data/links.json
+                         (built by links-panel.js) -->
+                    <section id="trending-panel" class="window">
+                        <header class="window__titlebar">
+                            <span class="window__box"></span>
+                            <h2 class="window__title">Trending &amp; Popular Results</h2>
+                            <span class="window__box window__box--zoom"></span>
+                        </header>
+                        <div class="window__body mac-scroll"></div>
+                    </section>
+
+                    <!-- Right column: Discovery, then Disk Status -->
+                    <div class="home-side">
+
+                        <!-- Discovery: turns the crawler on and off (built by crawler-toggle.js) -->
+                        <section id="crawler-panel" class="window">
+                            <header class="window__titlebar">
+                                <span class="window__box"></span>
+                                <h2 class="window__title">Discovery</h2>
+                                <span class="window__box window__box--zoom"></span>
+                            </header>
+                            <div class="window__body"></div>
+                        </section>
+
+                        <section class="window">
+                            <header class="window__titlebar">
+                                <span class="window__box"></span>
+                                <h2 class="window__title">Disk Status</h2>
+                                <span class="window__box window__box--zoom"></span>
+                            </header>
+                            <div class="window__body">
+                                <div class="disk">
+                                    <span data-icon="floppy" data-size="xl"></span>
+                                    <p id="disk-status">800K</p>
+                                    <p id="doc-count" class="disk__docs"></p>
+                                </div>
+                            </div>
+                        </section>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <div id="desk-icons" class="desk-icons"
+         data-icons="macstuff,folder,scrap,trash"></div>
+
+    <footer id="statusbar" class="statusbar"
+            data-text="Finder Search v1.0 · © 1984-2026 Ctrl-F Network · All Rights Reserved"></footer>
+
+</body>
+</html>

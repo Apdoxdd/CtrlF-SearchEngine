@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results - Crow</title>
+
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/dialog.css">
+    <link rel="stylesheet" href="../css/results.css">
+
+    <!-- Load order matters: icon.js first; components before results.js;
+         link-utils.js and dialog.js before lucky.js -->
+    <script src="../js/components/icon.js" defer></script>
+    <script src="../js/components/statusbar.js" defer></script>
+    <script src="../js/components/search-bar.js" defer></script>
+    <script src="../js/components/dialog.js" defer></script>
+    <script src="../js/components/link-utils.js" defer></script>
+    <script src="../js/components/lucky.js" defer></script>
+    <script src="../js/components/result-card.js" defer></script>
+    <script src="../js/components/pager.js" defer></script>
+    <script src="../js/api.js" defer></script>
+    <script src="../js/components/history.js" defer></script>
+    <script src="../js/results.js" defer></script>
+</head>
+
+<body>
+
+    <main class="desktop surface-grid results">
+
+        <!-- Logo: click to go back to the home page -->
+        <header class="results-header">
+            <a class="results-logo" href="home.html" aria-label="Ctrl F home">
+                <img class="results-logo__letters"
+                     src="../assets/images/logo-ctrl-f.svg" alt="Ctrl F">
+                <span data-icon="mac-face" data-size="logo"></span>
+            </a>
+        </header>
+
+        <!-- Search again -->
+        <form id="search-form" data-variant="results" data-placeholder="Search again..."></form>
+
+        <section id="results-section" class="results-wrap">
+
+            <p id="search-status" class="results-status"></p>
+
+            <div id="results-container"></div>
+
+            <nav id="pager" class="pager" aria-label="Result pages" hidden></nav>
+
+        </section>
+
+    </main>
+
+    <div id="desk-icons" class="desk-icons" data-icons="trash,folder,scrap"></div>
+
+    <footer id="statusbar" class="statusbar"
+            data-text="Ctrl F Search Engine v1.0 • © 1984-2026 Macintosh Network • All Rights Reserved"></footer>
+
+</body>
+</html>

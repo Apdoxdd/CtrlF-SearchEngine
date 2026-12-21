@@ -1,0 +1,147 @@
+/* ==========================================================
+   dialog.css  -  Mac-style dialog boxes (built by js/components/dialog.js),
+   the Lucky Find list inside one, and the clickable "Lucky Find" caption
+   ========================================================== */
+
+/* Dimmed page behind the box: the classic dotted dither. */
+.dialog-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-4);
+
+    background-color: rgba(255, 255, 255, 0.35);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='2'%3E%3Cpath d='M0 0h1v1H0z'/%3E%3C/svg%3E");
+}
+
+/* The box is a .window, so it gets the striped title bar for free. */
+.dialog {
+    width: 440px;
+    max-width: 100%;
+    max-height: 100%;
+    box-shadow: 5px 5px 0 var(--ink);
+}
+
+.dialog--wide {
+    width: 600px;
+}
+
+.dialog .window__box {
+    padding: 0;
+}
+
+.dialog .window__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    padding: var(--space-5);
+    overflow: auto;
+}
+
+.dialog__content {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+}
+
+.icon-slot--dialog {
+    flex: none;
+    width: 44px;
+    height: 54px;
+}
+
+.dialog__text {
+    flex: 1;
+    min-width: 0;
+}
+
+.dialog__heading {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.dialog__message {
+    margin-top: var(--space-2);
+    font-size: var(--text-md);
+}
+
+.dialog__buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-3);
+}
+
+.dialog__buttons .btn {
+    min-width: 96px;
+}
+
+/* ---------- Lucky Find: the 3 links ---------- */
+.lucky {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.lucky__list {
+    border: var(--border);
+    border-radius: 6px;
+}
+
+.lucky__item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3);
+}
+
+.lucky__item + .lucky__item {
+    border-top: var(--border-thin);
+}
+
+.lucky__item .icon-slot {
+    flex: none;
+    width: 36px;
+    height: 36px;
+}
+
+.lucky__text {
+    flex: 1;
+    min-width: 0;
+}
+
+.lucky__title {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: top;
+
+    font-size: var(--text-lg);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.lucky__desc {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--text-sm);
+}
+
+/* ---------- "Lucky Find" caption under ENTER (results page) ---------- */
+button.searchbar__caption {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+button.searchbar__caption:hover {
+    text-decoration: underline;
+}

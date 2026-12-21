@@ -78,6 +78,11 @@ set(WEBVIEW_BUILD_STATIC_LIBRARY OFF CACHE BOOL "" FORCE)
 add_subdirectory(third-party/webview)
 
 
+# nlohmann-json                            <- add from here
+set(JSON_BuildTests OFF CACHE INTERNAL "")
+set(JSON_Install OFF CACHE INTERNAL "")
+add_subdirectory(third-party/nlohmann-json EXCLUDE_FROM_ALL)
+
 
 
 
@@ -104,6 +109,9 @@ add_executable(crow
 
     src/ranker/ranker.cpp
     src/ranker/pageranker.cpp
+    app/webview/webview_app.cpp
+
+    app/webview/bindings.cpp
 )
 
 target_compile_definitions(crow PRIVATE
@@ -119,6 +127,7 @@ target_link_libraries(crow PRIVATE
     ZLIB::ZLIB
     Threads::Threads
     webview::core
+    nlohmann_json::nlohmann_json
 )
 
 target_include_directories(crow PRIVATE
@@ -127,6 +136,7 @@ target_include_directories(crow PRIVATE
     ${CMAKE_SOURCE_DIR}/src/ranker
     ${CMAKE_SOURCE_DIR}/db
     ${CMAKE_SOURCE_DIR}/src/engine
+    ${CMAKE_SOURCE_DIR}/app/webview
 )
 
 # ============================================================
