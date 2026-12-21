@@ -50,7 +50,7 @@ if (aiOverviewTab) {
 
     aiOverviewTab.addEventListener("click", () => {
 
-        window.CrowDialog.alert({
+        window.CtrlFDialog.alert({
             title: "AI Overview",
             heading: "Coming soon!",
             message: "AI Overview isn't ready yet. Check back in a future update."

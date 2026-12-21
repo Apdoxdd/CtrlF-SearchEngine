@@ -9,19 +9,19 @@
    in the matching --font-* variable below.
 
 @font-face {
-    font-family: "CrowDisplay";
+    font-family: "CtrlFDisplay";
     src: url("../assets/fonts/display.woff2") format("woff2");
     font-weight: 700;
     font-display: swap;
 }
 @font-face {
-    font-family: "CrowUI";
+    font-family: "CtrlFUI";
     src: url("../assets/fonts/ui.woff2") format("woff2");
     font-weight: 400 700;
     font-display: swap;
 }
 @font-face {
-    font-family: "CrowMono";
+    font-family: "CtrlFMono";
     src: url("../assets/fonts/mono.woff2") format("woff2");
     font-weight: 400 700;
     font-display: swap;
@@ -30,9 +30,9 @@
 
 :root {
     /* ---------- Fonts (edit these to swap typefaces) ---------- */
-    --font-display: "CrowDisplay", ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
-    --font-ui:      "CrowUI", system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-    --font-mono:    "CrowMono", ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+    --font-display: "CtrlFDisplay", ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+    --font-ui:      "CtrlFUI", system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --font-mono:    "CtrlFMono", ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
 
     /* ---------- Palette (strict 1-bit with a faint grid) ---------- */
     --ink:     #000;

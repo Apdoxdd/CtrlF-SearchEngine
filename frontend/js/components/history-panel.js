@@ -98,7 +98,7 @@
 
             disarm();
 
-            window.CrowHistory.clear();
+            window.CtrlFHistory.clear();
         });
 
 
@@ -123,10 +123,10 @@
             remove.setAttribute("aria-label", `Remove "${entry.query}" from history`);
 
             remove.addEventListener("click", () => {
-                window.CrowHistory.remove(entry.query);
+                window.CtrlFHistory.remove(entry.query);
             });
 
-            row.append(window.CrowIcon.create("search", "sm"), link, remove);
+            row.append(window.CtrlFIcon.create("search", "sm"), link, remove);
 
             return row;
         }
@@ -159,7 +159,7 @@
         }
 
 
-        window.CrowHistory.subscribe(render);
+        window.CtrlFHistory.subscribe(render);
     }
 
 

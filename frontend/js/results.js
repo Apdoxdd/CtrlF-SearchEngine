@@ -74,7 +74,7 @@ async function performSearch(query) {
     const searchId = ++latestSearchId;
     const started = performance.now();
 
-    document.title = `${query} - Crow`;
+    document.title = `${query} - CtrlF`;
 
     resultsContainer.replaceChildren();
     searchStatus.textContent = "";
@@ -84,7 +84,7 @@ async function performSearch(query) {
 
     try {
 
-        const response = await window.CrowAPI.search(query);
+        const response = await window.CtrlFAPI.search(query);
 
         // A newer search has started: drop this answer.
         if (searchId !== latestSearchId) {
@@ -96,8 +96,8 @@ async function performSearch(query) {
         }
 
         // Remember the search (shown in the History window on the home page).
-        if (window.CrowHistory) {
-            window.CrowHistory.add(query).catch(() => {});
+        if (window.CtrlFHistory) {
+            window.CtrlFHistory.add(query).catch(() => {});
         }
 
         // Prefer the engine's own timing; fall back to the round trip.
@@ -158,7 +158,7 @@ function showPage(page) {
     const slice = allResults.slice(start, start + PAGE_SIZE);
 
     resultsContainer.replaceChildren(
-        ...slice.map((result) => window.CrowResultCard.create(result))
+        ...slice.map((result) => window.CtrlFResultCard.create(result))
     );
 
     const count = allResults.length;
@@ -168,7 +168,7 @@ function showPage(page) {
         ? `Top ${count} ${noun} ${statusSuffix}`
         : `${count} ${noun} ${statusSuffix}`;
 
-    window.CrowPager.render(pagerElement, {
+    window.CtrlFPager.render(pagerElement, {
         page: currentPage,
         pageCount: pageCount,
         onChange: showPage

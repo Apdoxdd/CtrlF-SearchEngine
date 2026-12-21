@@ -1,7 +1,7 @@
 // icon.js - creates icon slots for named icons.
 //
 // From JavaScript:
-//   CrowIcon.create("trash", "lg")  ->  <span class="icon-slot icon-slot--lg"><img></span>
+//   CtrlFIcon.create("trash", "lg")  ->  <span class="icon-slot icon-slot--lg"><img></span>
 //
 // From HTML (replaced on page load):
 //   <span data-icon="trash" data-size="lg"></span>
@@ -49,7 +49,7 @@
         });
     }
 
-    window.CrowIcon = { create };
+    window.CtrlFIcon = { create };
 
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", mountMarked);

@@ -1,10 +1,10 @@
 // history.js - the list of past searches.
 //
-//   CrowHistory.list()          -> Promise of [{ query, time }], newest first
-//   CrowHistory.add(query)      remember a search (moves it to the top if it exists)
-//   CrowHistory.remove(query)   forget one search
-//   CrowHistory.clear()         forget everything
-//   CrowHistory.subscribe(fn)   fn(entries) now and after every change;
+//   CtrlFHistory.list()          -> Promise of [{ query, time }], newest first
+//   CtrlFHistory.add(query)      remember a search (moves it to the top if it exists)
+//   CtrlFHistory.remove(query)   forget one search
+//   CtrlFHistory.clear()         forget everything
+//   CtrlFHistory.subscribe(fn)   fn(entries) now and after every change;
 //                               returns a function that unsubscribes
 //
 // "time" is in seconds since 1970.
@@ -16,7 +16,7 @@
 (function () {
     "use strict";
 
-    const STORAGE_KEY = "crow.history";
+    const STORAGE_KEY = "ctrlf.history";
     const MAX_ENTRIES = 200;
 
     const listeners = new Set();
@@ -66,7 +66,7 @@
 
     async function load() {
 
-        const response = await window.CrowAPI.historyList();
+        const response = await window.CtrlFAPI.historyList();
 
         // null = no native backend, so use the browser storage.
         if (response === null) {
@@ -106,7 +106,7 @@
             return;
         }
 
-        const response = await window.CrowAPI.historyAdd(text);
+        const response = await window.CtrlFAPI.historyAdd(text);
 
         if (response === null) {
 
@@ -123,7 +123,7 @@
 
     async function remove(query) {
 
-        const response = await window.CrowAPI.historyRemove(query);
+        const response = await window.CtrlFAPI.historyRemove(query);
 
         if (response === null) {
             writeLocal(readLocal().filter((entry) => entry.query !== query));
@@ -135,7 +135,7 @@
 
     async function clear() {
 
-        const response = await window.CrowAPI.historyClear();
+        const response = await window.CtrlFAPI.historyClear();
 
         if (response === null) {
             writeLocal([]);
@@ -159,7 +159,7 @@
     }
 
 
-    window.CrowHistory = {
+    window.CtrlFHistory = {
         list: load,
         add,
         remove,

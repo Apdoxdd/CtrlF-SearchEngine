@@ -1,17 +1,17 @@
 // api.js - the only file that talks to the C++ bindings.
 //
-//   CrowAPI.search(query)        -> { success, results, total, limit, elapsed_ms, ... }
-//   CrowAPI.openUrl(url)         -> true / false
-//   CrowAPI.crawlerStatus()      -> { success, state, documents, db_bytes } or null
+//   CtrlFAPI.search(query)        -> { success, results, total, limit, elapsed_ms, ... }
+//   CtrlFAPI.openUrl(url)         -> true / false
+//   CtrlFAPI.crawlerStatus()      -> { success, state, documents, db_bytes } or null
 //                                   (null = no native backend, e.g. browser preview)
-//   CrowAPI.setCrawler(enabled)  -> { success, state, documents, db_bytes, error? }
-//   CrowAPI.historyList()        -> { success, entries: [{ query, time }] } or null
-//   CrowAPI.historyAdd(query)    -> { success } or null
-//   CrowAPI.historyRemove(query) -> { success } or null
-//   CrowAPI.historyClear()       -> { success } or null
-//   CrowAPI.linksList()          -> { success, links: [{ title, url, description }],
+//   CtrlFAPI.setCrawler(enabled)  -> { success, state, documents, db_bytes, error? }
+//   CtrlFAPI.historyList()        -> { success, entries: [{ query, time }] } or null
+//   CtrlFAPI.historyAdd(query)    -> { success } or null
+//   CtrlFAPI.historyRemove(query) -> { success } or null
+//   CtrlFAPI.historyClear()       -> { success } or null
+//   CtrlFAPI.linksList()          -> { success, links: [{ title, url, description }],
 //                                     skipped, path, error? } or null
-//   CrowAPI.luckyList()          -> the same, from frontend/data/lucky.json
+//   CtrlFAPI.luckyList()          -> the same, from frontend/data/lucky.json
 
 (function () {
     "use strict";
@@ -70,19 +70,19 @@
     }
 
 
-    window.CrowAPI = {
+    window.CtrlFAPI = {
 
         async search(query) {
 
             // Check whether the native C++ binding exists.
-            if (typeof window.crowSearch !== "function") {
+            if (typeof window.ctrlfSearch !== "function") {
                 throw new Error(
                     "The C++ search binding is not connected yet."
                 );
             }
 
             // Call the native C++ function.
-            return parseResponse(await window.crowSearch(query));
+            return parseResponse(await window.ctrlfSearch(query));
         },
 
 
@@ -90,7 +90,7 @@
         // Resolves to true when the app handled it, false otherwise.
         async openUrl(url) {
 
-            const parsed = await callNative("crowOpenUrl", url);
+            const parsed = await callNative("ctrlfOpenUrl", url);
 
             return Boolean(parsed && parsed.success);
         },
@@ -99,40 +99,40 @@
         // Current crawler state. Resolves to null when there is no backend.
         async crawlerStatus() {
 
-            return callNative("crowCrawlerStatus");
+            return callNative("ctrlfCrawlerStatus");
         },
 
 
         // Turn the crawler on (true) or off (false).
         async setCrawler(enabled) {
 
-            if (typeof window.crowCrawlerSet !== "function") {
+            if (typeof window.ctrlfCrawlerSet !== "function") {
                 throw new Error("The crawler control is not connected yet.");
             }
 
-            return parseResponse(await window.crowCrawlerSet(Boolean(enabled)));
+            return parseResponse(await window.ctrlfCrawlerSet(Boolean(enabled)));
         },
 
 
         // Search history. All four resolve to null when there is no backend.
         async historyList() {
 
-            return callNative("crowHistoryList");
+            return callNative("ctrlfHistoryList");
         },
 
         async historyAdd(query) {
 
-            return callNative("crowHistoryAdd", String(query));
+            return callNative("ctrlfHistoryAdd", String(query));
         },
 
         async historyRemove(query) {
 
-            return callNative("crowHistoryRemove", String(query));
+            return callNative("ctrlfHistoryRemove", String(query));
         },
 
         async historyClear() {
 
-            return callNative("crowHistoryClear");
+            return callNative("ctrlfHistoryClear");
         },
 
 
@@ -140,7 +140,7 @@
         async linksList() {
 
             return readLinkFile(
-                "crowLinksList", "../data/links.json", "frontend/data/links.json"
+                "ctrlfLinksList", "../data/links.json", "frontend/data/links.json"
             );
         },
 
@@ -149,7 +149,7 @@
         async luckyList() {
 
             return readLinkFile(
-                "crowLuckyList", "../data/lucky.json", "frontend/data/lucky.json"
+                "ctrlfLuckyList", "../data/lucky.json", "frontend/data/lucky.json"
             );
         }
 

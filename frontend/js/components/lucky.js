@@ -1,10 +1,10 @@
 // lucky.js - "Lucky Find": shows 3 random links from frontend/data/lucky.json.
 //
 // It starts when someone clicks a Lucky Find button (search-bar.js sends a
-// "crow:lucky" event on the document). What was typed in the search box is
+// "ctrlf:lucky" event on the document). What was typed in the search box is
 // not used.
 //
-//   CrowLucky.run()   the same thing from code or the dev console
+//   CtrlFLucky.run()   the same thing from code or the dev console
 
 (function () {
     "use strict";
@@ -65,7 +65,7 @@
 
     function makeRow(link) {
 
-        const utils = window.CrowLinkUtils;
+        const utils = window.CtrlFLinkUtils;
 
         const label = utils.labelOf(link);
 
@@ -79,7 +79,7 @@
         text.append(anchor, el("p", "lucky__desc", utils.descriptionOf(link)));
 
         const row = el("li", "lucky__item");
-        row.append(window.CrowIcon.create(utils.iconFor(link.url), "link"), text);
+        row.append(window.CtrlFIcon.create(utils.iconFor(link.url), "link"), text);
 
         return row;
     }
@@ -90,14 +90,14 @@
         let response;
 
         try {
-            response = await window.CrowAPI.luckyList();
+            response = await window.CtrlFAPI.luckyList();
         } catch (error) {
             response = { success: false, error: error.message };
         }
 
         // ---------- Nothing to pick from: say why ----------
         if (!response) {
-            window.CrowDialog.alert({
+            window.CtrlFDialog.alert({
                 title: "Lucky Find",
                 heading: "Not available here",
                 message: "Lucky Find works in the desktop app. Add your links to frontend/data/lucky.json."
@@ -106,7 +106,7 @@
         }
 
         if (!response.success) {
-            window.CrowDialog.alert({
+            window.CtrlFDialog.alert({
                 title: "Lucky Find",
                 heading: "Could not read the links",
                 message: response.error || "Something went wrong."
@@ -114,10 +114,10 @@
             return;
         }
 
-        const pool = dedupe((response.links || []).filter(window.CrowLinkUtils.isUsable));
+        const pool = dedupe((response.links || []).filter(window.CtrlFLinkUtils.isUsable));
 
         if (pool.length === 0) {
-            window.CrowDialog.alert({
+            window.CtrlFDialog.alert({
                 title: "Lucky Find",
                 heading: "No links yet",
                 message: `Add some to ${response.path || "frontend/data/lucky.json"} and try again.`
@@ -156,9 +156,9 @@
                 return;
             }
 
-            if (typeof window.crowOpenUrl === "function") {
+            if (typeof window.ctrlfOpenUrl === "function") {
                 event.preventDefault();
-                window.CrowAPI.openUrl(anchor.href).catch(() => {});
+                window.CtrlFAPI.openUrl(anchor.href).catch(() => {});
             }
         });
 
@@ -176,7 +176,7 @@
 
         buttons.push({ label: "Close", default: pool.length <= COUNT });
 
-        window.CrowDialog.open({
+        window.CtrlFDialog.open({
             title: "Lucky Find",
             heading: "Feeling lucky?",
             content,
@@ -186,8 +186,8 @@
     }
 
 
-    document.addEventListener("crow:lucky", run);
+    document.addEventListener("ctrlf:lucky", run);
 
-    window.CrowLucky = { run };
+    window.CtrlFLucky = { run };
 
 })();

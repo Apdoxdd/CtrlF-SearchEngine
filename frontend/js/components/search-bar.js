@@ -10,7 +10,7 @@
 //
 // "Lucky Find" (the button on the home page, the caption under ENTER on the
 // results page) does not use what was typed. It announces itself with a
-// "crow:lucky" event on the document, and js/components/lucky.js does the rest.
+// "ctrlf:lucky" event on the document, and js/components/lucky.js does the rest.
 
 (function () {
     "use strict";
@@ -29,7 +29,7 @@
     }
 
     function startLucky() {
-        document.dispatchEvent(new CustomEvent("crow:lucky"));
+        document.dispatchEvent(new CustomEvent("ctrlf:lucky"));
     }
 
     function mount(form) {
@@ -49,7 +49,7 @@
         input.autocomplete = "off";
         input.placeholder = form.dataset.placeholder || "Search Ctrl-F or type URL...";
 
-        field.append(window.CrowIcon.create("search", "md"), input);
+        field.append(window.CtrlFIcon.create("search", "md"), input);
         form.appendChild(field);
 
         // ---------- Buttons ----------

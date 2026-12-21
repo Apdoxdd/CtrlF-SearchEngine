@@ -1,6 +1,6 @@
 // dialog.js - Mac-style dialog boxes.
 //
-//   CrowDialog.alert({
+//   CtrlFDialog.alert({
 //       title:   "AI Overview",          // text in the title bar
 //       heading: "Coming soon!",         // big line
 //       message: "It is not ready yet.", // smaller line (optional)
@@ -8,7 +8,7 @@
 //   })
 //   -> Promise that resolves when the box is closed
 //
-//   CrowDialog.open({
+//   CtrlFDialog.open({
 //       title:   "Lucky Find",
 //       heading: "Feeling lucky?",
 //       message: "...",                  // optional
@@ -59,7 +59,7 @@
         const box = el("section", options.wide ? "window dialog dialog--wide" : "window dialog");
         box.setAttribute("role", "alertdialog");
         box.setAttribute("aria-modal", "true");
-        box.setAttribute("aria-labelledby", "crow-dialog-heading");
+        box.setAttribute("aria-labelledby", "ctrlf-dialog-heading");
 
         // ---------- Title bar ----------
         const titlebar = el("header", "window__titlebar");
@@ -81,18 +81,18 @@
         const text = el("div", "dialog__text");
 
         const heading = el("p", "dialog__heading", options.heading || "");
-        heading.id = "crow-dialog-heading";
+        heading.id = "ctrlf-dialog-heading";
         text.appendChild(heading);
 
         if (options.message) {
             const message = el("p", "dialog__message", options.message);
-            message.id = "crow-dialog-message";
-            box.setAttribute("aria-describedby", "crow-dialog-message");
+            message.id = "ctrlf-dialog-message";
+            box.setAttribute("aria-describedby", "ctrlf-dialog-message");
             text.appendChild(message);
         }
 
         if (options.icon !== false) {
-            top.appendChild(window.CrowIcon.create(options.icon || "mac-face", "dialog"));
+            top.appendChild(window.CtrlFIcon.create(options.icon || "mac-face", "dialog"));
         }
 
         top.appendChild(text);
@@ -244,6 +244,6 @@
     }
 
 
-    window.CrowDialog = { alert: alertBox, open };
+    window.CtrlFDialog = { alert: alertBox, open };
 
 })();

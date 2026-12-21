@@ -46,7 +46,7 @@ static void raiseFileDescriptorLimit()
 
 
 // The old terminal interface, kept for debugging:
-// ./crow --cli
+// ./ctrlf --cli
 // (add --crawl to also start the crawler)
 static void runCli(engine& eng)
 {

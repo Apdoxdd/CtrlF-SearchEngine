@@ -167,7 +167,7 @@
         // ---------- Click: turn discovery on or off ----------
         button.addEventListener("click", async () => {
 
-            const current = window.CrowCrawler.get();
+            const current = window.CtrlFCrawler.get();
 
             if (!current || !current.available || current.state === "stopping") {
                 return;
@@ -178,11 +178,11 @@
             // The next status re-enables the button.
             button.disabled = true;
 
-            await window.CrowCrawler.set(turnOn);
+            await window.CtrlFCrawler.set(turnOn);
         });
 
 
-        window.CrowCrawler.subscribe(render);
+        window.CtrlFCrawler.subscribe(render);
     }
 
 

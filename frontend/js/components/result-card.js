@@ -1,6 +1,6 @@
 // result-card.js - builds one search result card.
 //
-//   const card = CrowResultCard.create({ title, url, score, snippet? });
+//   const card = CtrlFResultCard.create({ title, url, score, snippet? });
 //
 // The third line shows result.snippet when the backend provides one,
 // otherwise the relevance score.
@@ -9,7 +9,7 @@
 // text, and links are only made for http(s) URLs.
 //
 // Inside the desktop app a click opens the link in the system browser
-// (window.crowOpenUrl); in a normal browser it opens a new tab.
+// (window.ctrlfOpenUrl); in a normal browser it opens a new tab.
 
 (function () {
     "use strict";
@@ -53,9 +53,9 @@
             link.addEventListener("click", (event) => {
 
                 // In the desktop app, hand the link to the system browser.
-                if (typeof window.crowOpenUrl === "function") {
+                if (typeof window.ctrlfOpenUrl === "function") {
                     event.preventDefault();
-                    window.CrowAPI.openUrl(url).catch(() => {});
+                    window.CtrlFAPI.openUrl(url).catch(() => {});
                 }
             });
 
@@ -85,6 +85,6 @@
         return card;
     }
 
-    window.CrowResultCard = { create };
+    window.CtrlFResultCard = { create };
 
 })();

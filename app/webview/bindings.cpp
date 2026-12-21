@@ -487,7 +487,7 @@ namespace
 void registerBindings(webview::webview& w, engine& eng)
 {
     // ---------- Search ----------
-    w.bind("crowSearch", [&eng](const std::string& request) -> std::string
+    w.bind("ctrlfSearch", [&eng](const std::string& request) -> std::string
     {
         try
         {
@@ -548,7 +548,7 @@ void registerBindings(webview::webview& w, engine& eng)
 
 
     // ---------- Open a link in the system browser ----------
-    w.bind("crowOpenUrl", [](const std::string& request) -> std::string
+    w.bind("ctrlfOpenUrl", [](const std::string& request) -> std::string
     {
         try
         {
@@ -577,7 +577,7 @@ void registerBindings(webview::webview& w, engine& eng)
 
 
     // ---------- Crawler status ----------
-    w.bind("crowCrawlerStatus", [&eng](const std::string&) -> std::string
+    w.bind("ctrlfCrawlerStatus", [&eng](const std::string&) -> std::string
     {
         json response = crawlerStatus(eng);
 
@@ -591,7 +591,7 @@ void registerBindings(webview::webview& w, engine& eng)
     // JavaScript sends one boolean: true = start, false = stop.
     // Both calls return immediately; stopping finishes in the background
     // (the state is "stopping" until the in-flight downloads are done).
-    w.bind("crowCrawlerSet", [&eng](const std::string& request) -> std::string
+    w.bind("ctrlfCrawlerSet", [&eng](const std::string& request) -> std::string
     {
         try
         {
@@ -641,7 +641,7 @@ void registerBindings(webview::webview& w, engine& eng)
 
 
     // ---------- History: list ----------
-    w.bind("crowHistoryList", [&eng](const std::string&) -> std::string
+    w.bind("ctrlfHistoryList", [&eng](const std::string&) -> std::string
     {
         try
         {
@@ -658,7 +658,7 @@ void registerBindings(webview::webview& w, engine& eng)
 
     // ---------- History: remember a search ----------
     // Searching for something already in the list moves it to the top.
-    w.bind("crowHistoryAdd", [&eng](const std::string& request) -> std::string
+    w.bind("ctrlfHistoryAdd", [&eng](const std::string& request) -> std::string
     {
         try
         {
@@ -713,7 +713,7 @@ void registerBindings(webview::webview& w, engine& eng)
 
 
     // ---------- History: forget one search ----------
-    w.bind("crowHistoryRemove", [&eng](const std::string& request) -> std::string
+    w.bind("ctrlfHistoryRemove", [&eng](const std::string& request) -> std::string
     {
         try
         {
@@ -749,7 +749,7 @@ void registerBindings(webview::webview& w, engine& eng)
 
 
     // ---------- History: forget everything ----------
-    w.bind("crowHistoryClear", [&eng](const std::string&) -> std::string
+    w.bind("ctrlfHistoryClear", [&eng](const std::string&) -> std::string
     {
         try
         {
@@ -770,7 +770,7 @@ void registerBindings(webview::webview& w, engine& eng)
 
 
     // ---------- Trending links (frontend/data/links.json) ----------
-    w.bind("crowLinksList", [](const std::string&) -> std::string
+    w.bind("ctrlfLinksList", [](const std::string&) -> std::string
     {
         try
         {
@@ -785,7 +785,7 @@ void registerBindings(webview::webview& w, engine& eng)
 
     // ---------- Lucky Find pool (frontend/data/lucky.json) ----------
     // The 3 random links are picked in JavaScript from this list.
-    w.bind("crowLuckyList", [](const std::string&) -> std::string
+    w.bind("ctrlfLuckyList", [](const std::string&) -> std::string
     {
         try
         {

@@ -1,17 +1,17 @@
 // crawler-state.js - the one place that knows the crawler's status.
 //
-//   CrowCrawler.get()             last known status, or null before the first answer
-//   CrowCrawler.set(true|false)   turn discovery on or off; resolves to the new status
-//   CrowCrawler.subscribe(fn)     fn(status) now (if known) and on every change;
+//   CtrlFCrawler.get()             last known status, or null before the first answer
+//   CtrlFCrawler.set(true|false)   turn discovery on or off; resolves to the new status
+//   CtrlFCrawler.subscribe(fn)     fn(status) now (if known) and on every change;
 //                                 returns a function that unsubscribes
-//   CrowCrawler.refresh()         ask the backend right now
+//   CtrlFCrawler.refresh()         ask the backend right now
 //
 // A status looks like:
 //   { available: true, state: "stopped" | "running" | "stopping",
 //     documents: 123, dbBytes: 4567890, error: "" }
 //   { available: false, ... }  = no native binding (plain browser preview)
 //
-// Every change is also announced as a "crow:crawler-state" event on document.
+// Every change is also announced as a "ctrlf:crawler-state" event on document.
 // The backend is polled while the page is visible and someone is listening.
 
 (function () {
@@ -57,7 +57,7 @@
         listeners.forEach((listener) => listener(status));
 
         document.dispatchEvent(
-            new CustomEvent("crow:crawler-state", { detail: status })
+            new CustomEvent("ctrlf:crawler-state", { detail: status })
         );
     }
 
@@ -101,7 +101,7 @@
 
         try {
 
-            const response = await window.CrowAPI.crawlerStatus();
+            const response = await window.CtrlFAPI.crawlerStatus();
 
             publish(response ? normalize(response) : UNAVAILABLE);
 
@@ -121,7 +121,7 @@
 
         try {
 
-            const response = await window.CrowAPI.setCrawler(enabled);
+            const response = await window.CtrlFAPI.setCrawler(enabled);
 
             publish(normalize(response));
 
@@ -165,7 +165,7 @@
     });
 
 
-    window.CrowCrawler = {
+    window.CtrlFCrawler = {
         get: () => status,
         set,
         subscribe,

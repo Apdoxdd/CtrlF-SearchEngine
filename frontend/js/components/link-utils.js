@@ -1,11 +1,11 @@
 // link-utils.js - small helpers for link entries { title, url, description }.
 // Shared by the Trending window (links-panel.js) and Lucky Find (lucky.js).
 //
-//   CrowLinkUtils.iconFor(url)        -> "github" | "linkedin" | "globe"
-//   CrowLinkUtils.shortAddress(url)   -> "example.com/page"
-//   CrowLinkUtils.isUsable(link)      -> true when it has an http(s) url
-//   CrowLinkUtils.labelOf(link)       -> the title, or the address when there is none
-//   CrowLinkUtils.descriptionOf(link) -> the description, or the address
+//   CtrlFLinkUtils.iconFor(url)        -> "github" | "linkedin" | "globe"
+//   CtrlFLinkUtils.shortAddress(url)   -> "example.com/page"
+//   CtrlFLinkUtils.isUsable(link)      -> true when it has an http(s) url
+//   CtrlFLinkUtils.labelOf(link)       -> the title, or the address when there is none
+//   CtrlFLinkUtils.descriptionOf(link) -> the description, or the address
 
 (function () {
     "use strict";
@@ -71,7 +71,7 @@
     }
 
 
-    window.CrowLinkUtils = {
+    window.CtrlFLinkUtils = {
         iconFor,
         shortAddress,
         isUsable,

@@ -1,6 +1,6 @@
 // pager.js - renders  < Prev  [1] 2 3 4  Next >
 //
-//   CrowPager.render(containerElement, {
+//   CtrlFPager.render(containerElement, {
 //       page: 1,                 // current page, starting at 1
 //       pageCount: 4,
 //       onChange: (page) => {}   // called when a page is chosen
@@ -57,6 +57,6 @@
         container.appendChild(makeButton("Next >", page + 1, page >= pageCount));
     }
 
-    window.CrowPager = { render };
+    window.CtrlFPager = { render };
 
 })();

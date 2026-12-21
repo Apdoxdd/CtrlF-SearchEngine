@@ -16,7 +16,7 @@
 // new tab (plain browser). The file is read again whenever the window
 // gets focus, so edits to links.json show up without a restart.
 //
-// For testing in a browser: CrowLinks.reload() asks for the links again.
+// For testing in a browser: CtrlFLinks.reload() asks for the links again.
 
 (function () {
     "use strict";
@@ -37,7 +37,7 @@
 
     function mount(panel) {
 
-        const utils = window.CrowLinkUtils;
+        const utils = window.CtrlFLinkUtils;
 
         const body = panel.querySelector(".window__body");
 
@@ -72,7 +72,7 @@
             const text = el("div", "links__text");
             text.append(anchor, el("p", "links__desc", utils.descriptionOf(link)));
 
-            item.append(window.CrowIcon.create(utils.iconFor(link.url), "link"), text);
+            item.append(window.CtrlFIcon.create(utils.iconFor(link.url), "link"), text);
 
             return item;
         }
@@ -128,7 +128,7 @@
             let response;
 
             try {
-                response = await window.CrowAPI.linksList();
+                response = await window.CtrlFAPI.linksList();
             } catch (error) {
                 response = { success: false, error: error.message };
             }
@@ -155,9 +155,9 @@
                 return;
             }
 
-            if (typeof window.crowOpenUrl === "function") {
+            if (typeof window.ctrlfOpenUrl === "function") {
                 event.preventDefault();
-                window.CrowAPI.openUrl(anchor.href).catch(() => {});
+                window.CtrlFAPI.openUrl(anchor.href).catch(() => {});
             }
         });
 
@@ -167,7 +167,7 @@
         // Pick up edits to links.json when the window is used again.
         window.addEventListener("focus", load);
 
-        window.CrowLinks = { reload: load };
+        window.CtrlFLinks = { reload: load };
     }
 
 
