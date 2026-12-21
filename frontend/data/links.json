@@ -1,19 +1,26 @@
 {
   "links": [
     {
-      "title": "CtrlF Search Engine on GitHub",
+      "title": "Ctrl-F Search Engine",
       "url": "https://github.com/Apdoxdd/CtrlF-SearchEngine",
-      "description": "The source code of this search engine."
+      "description": "Best Search Engine of all time."
     },
     {
-      "title": "My LinkedIn",
-      "url": "https://www.linkedin.com/in/your-name",
-      "description": "Replace this with your own profile link."
+      "title": "Abdelrahman Sameh",
+      "url": "https://www.linkedin.com/in/abdelrahmansamehc/",
+      "description": ""
     },
     {
-      "title": "Classic Mac OS",
-      "url": "https://en.wikipedia.org/wiki/Classic_Mac_OS",
-      "description": "Any other site gets the globe icon."
+      "title": "Khadija Naji",
+      "url": "https://www.linkedin.com/in/khadija-naji-/",
+      "description": ""
+    },
+    {
+      "title": "Mohamed Wael",
+      "url": "https://www.linkedin.com/in/mohamed-wael-35086731b/",
+      "description": ""
     }
+
+
   ]
 }
