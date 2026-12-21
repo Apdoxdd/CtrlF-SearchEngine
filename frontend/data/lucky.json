@@ -18,7 +18,7 @@
     {
       "title": "Infinte Mac",
       "url": "https://infinitemac.org/",
-      "description": "Mac around the years"
+      "description": "Microsoft could never."
     },
     {
       "title": "Akinator",
@@ -26,29 +26,34 @@
       "description": "Whats on your mind?"
     },
     {
-      "title": "Hacker News",
-      "url": "https://news.ycombinator.com/",
-      "description": "Tech news and discussion."
+      "title": "Koala Max",
+      "url": "https://www.koalastothemax.com/",
+      "description": "Can you find the koala?"
     },
     {
-      "title": "A random Wikipedia article",
-      "url": "https://en.wikipedia.org/wiki/Special:Random",
-      "description": "A different page every time."
+      "title": "Neal Fun - The Deep Sea",
+      "url": "https://neal.fun/deep-sea/",
+      "description": "Journey through the ocean."
     },
     {
-      "title": "Project Gutenberg",
-      "url": "https://www.gutenberg.org/",
-      "description": "Free books that are out of copyright."
+      "title": "CAT BOUNCE",
+      "url": "https://cat-bounce.com/",
+      "description": "CAT BOUNCE"
     },
     {
-      "title": "MIT OpenCourseWare",
-      "url": "https://ocw.mit.edu/",
-      "description": "Free course material from MIT."
+      "title": "GIF City",
+      "url": "https://gifcities.org/",
+      "description": "Self explainatory."
     },
     {
-      "title": "NASA Image of the Day",
-      "url": "https://www.nasa.gov/image-of-the-day/",
-      "description": "A new picture from space every day."
+      "title": "GIF City",
+      "url": "https://gifcities.org/",
+      "description": "Self explainatory."
+    },
+    {
+      "title": "Scale Of The Universe",
+      "url": "https://scaleofuniverse.com/en",
+      "description": "🤓"
     }
   ]
 }
