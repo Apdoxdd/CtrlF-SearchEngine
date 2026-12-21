@@ -106,6 +106,14 @@ struct crawl_result
     // Compressed HTML and its content hash
     html_url page;
 
+	//std::string url;
+	//std::string html;
+	//std::string contentHash;
+
+	// only read when html is empty (a failed crawl).
+	//fail_kind kind = fail_kind::normal;
+
+
     // Links extracted from that page
     page_links links;
 };

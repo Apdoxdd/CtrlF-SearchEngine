@@ -121,7 +121,7 @@ struct crawler::implementation
     {
     }
 
-    database& db;
+    database& db; //alias: copy of the of db
     const crawler_config config;
 
     crawler_stats stats;
@@ -136,13 +136,19 @@ struct crawler::implementation
     // - waiting in the database batch,
     // - or waiting for a failed database write to be retried.
     std::unordered_map<std::string, std::int64_t> in_flight;   // url -> host_id
+	// url -> host_id
+	// results not in db yet
 
     // downloads running right now, per host.
     // released when the download ENDS, not when its result is saved
     std::unordered_map<std::int64_t, std::size_t> host_in_flight;
+    // host_Id -> active downlaods max 2 by default
+    // **only links that are currently download **
 
     // urls given to workers whose result the manager has not collected yet
     std::size_t outstanding = 0;
+    // only decreases when the manager collects result
+    // in_flight only decresae when we right to databse
 
     // Results waiting for a database write.
     std::vector<html_url> pending_pages;
@@ -253,6 +259,11 @@ struct crawler::implementation
 
                 const auto flying = in_flight.find(result.page.url);
 
+                // when we get a result decrease the outstanding (number of request with no results)
+                // 2) get the host of the url
+                // 3) get the number of urls flying for that host 
+                // 4) decrease and if its one or less remove it
+
                 if (flying != in_flight.end())
                 {
                     const auto host = host_in_flight.find(flying->second);
@@ -268,6 +279,9 @@ struct crawler::implementation
 
                 if (pending_pages.empty())
                     batch_started = clock::now();
+                // meaning batch is empty so start timer 
+                // we use that timer to because we put a batch in db in 2 cases
+                // 1- if the batch size is 500 & 2- if oldest page is some-time olf
 
                 pending_pages.push_back(
                     std::move(result.page)
@@ -378,7 +392,8 @@ struct crawler::implementation
                config.max_concurrent_downloads_per_worker;
     }
 
-        bool dispatchUrls()
+
+    bool dispatchUrls()
     {
         if (workers.empty())
             return false;
@@ -490,6 +505,7 @@ struct crawler::implementation
             if (!submitted)
             {
                 // No worker accepted the URL. Its lease runs out and it comes back.
+                // the url still gets the 120
                 in_flight.erase(it);
                 continue;
             }
