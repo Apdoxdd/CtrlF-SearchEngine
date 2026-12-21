@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(crow LANGUAGES C CXX)
+project(ctrlf LANGUAGES C CXX)
 
 find_package(Threads REQUIRED)
 
@@ -93,7 +93,7 @@ configure_file(
 )
 
 
-add_executable(crow
+add_executable(ctrlf
     src/main.cpp
     src/engine/engine.cpp
     db/database.cpp
@@ -114,12 +114,12 @@ add_executable(crow
     app/webview/bindings.cpp
 )
 
-target_compile_definitions(crow PRIVATE
-    CROW_SOURCE_DIR="${CMAKE_SOURCE_DIR}"
-    CROW_BUILD_DIR="${CMAKE_BINARY_DIR}"
+target_compile_definitions(ctrlf PRIVATE
+    	CTRLF_SOURCE_DIR="${CMAKE_SOURCE_DIR}"
+    	CTRLF_BUILD_DIR="${CMAKE_BINARY_DIR}"
 )
 
-target_link_libraries(crow PRIVATE
+target_link_libraries(ctrlf PRIVATE
     CURL::libcurl
     LibXml2::LibXml2
     SQLiteCpp
@@ -130,7 +130,7 @@ target_link_libraries(crow PRIVATE
     nlohmann_json::nlohmann_json
 )
 
-target_include_directories(crow PRIVATE
+target_include_directories(ctrlf PRIVATE
     ${CMAKE_SOURCE_DIR}/src/indexer
     ${CMAKE_SOURCE_DIR}/src/crawler
     ${CMAKE_SOURCE_DIR}/src/ranker

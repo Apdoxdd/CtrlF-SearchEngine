@@ -20,7 +20,7 @@ void runWebView(engine& eng)
 
     // Locate the frontend home page.
     const std::filesystem::path homePage =
-        std::filesystem::path(CROW_SOURCE_DIR) /
+        std::filesystem::path(CTRLF_SOURCE_DIR) /
         "frontend/pages/home.html";
 
     if (!std::filesystem::exists(homePage))

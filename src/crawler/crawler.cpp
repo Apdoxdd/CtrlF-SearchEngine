@@ -58,8 +58,8 @@ const std::set<std::string>& defaultSeedUrls()
 
 std::string defaultDbPath()
 {
-#ifdef CROW_SOURCE_DIR
-    return (std::filesystem::path(CROW_SOURCE_DIR) / "db" / "search_engine.db").string();
+#ifdef CTRLF_SOURCE_DIR
+    return (std::filesystem::path(CTRLF_SOURCE_DIR) / "db" / "search_engine.db").string();
 #else
     return "db/search_engine.db";
 #endif
@@ -67,8 +67,8 @@ std::string defaultDbPath()
 
 std::string defaultSchemaPath()
 {
-#ifdef CROW_BUILD_DIR
-    return (std::filesystem::path(CROW_BUILD_DIR) / "db" / "schema.sql").string();
+#ifdef CTRLF_BUILD_DIR
+    return (std::filesystem::path(CTRLF_BUILD_DIR) / "db" / "schema.sql").string();
 #else
     return "db/schema.sql";
 #endif

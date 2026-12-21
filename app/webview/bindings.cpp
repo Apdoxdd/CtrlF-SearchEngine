@@ -367,14 +367,14 @@ namespace
 
     std::filesystem::path linksPath()
     {
-        return std::filesystem::path(CROW_SOURCE_DIR)
+        return std::filesystem::path(CTRLF_SOURCE_DIR)
              / "frontend" / "data" / "links.json";
     }
 
 
     std::filesystem::path luckyPath()
     {
-        return std::filesystem::path(CROW_SOURCE_DIR)
+        return std::filesystem::path(CTRLF_SOURCE_DIR)
              / "frontend" / "data" / "lucky.json";
     }
 
