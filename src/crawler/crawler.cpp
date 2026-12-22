@@ -50,7 +50,8 @@ const std::set<std::string>& defaultSeedUrls()
         "https://man7.org/linux/man-pages/",
         "https://what-if.xkcd.com/",
         "https://www.reddit.com/r/learnprogramming",
-        "https://plato.stanford.edu/contents.html"
+        "https://plato.stanford.edu/contents.html",
+        "https://github.com/Apdoxdd/CtrlF-SearchEngine"
     };
 
     return urls;
