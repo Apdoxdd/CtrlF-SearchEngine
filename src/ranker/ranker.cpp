@@ -2,6 +2,10 @@
 #include <cmath>
 
 #include <algorithm>
+#include <climits>
+#include <cstdlib>
+
+#include <algorithm>
 #include <vector>
 #include <set>
 #include <map>
@@ -59,8 +63,49 @@ double Ranker::pageRankScore(unsigned int doc_id) const
 
 double Ranker::proximityScore(unsigned int doc_id) const
 {
-    // Stub
-    return 0.0;
+    // 1. Collect the position list of every query term found in this doc
+    std::vector<const decltype(Posting::positions)*> found;
+    for(int i=0; i<matchedLists_.size(); i++)
+    {
+        for(int j=0; j<matchedLists_[i].postings.size(); j++)
+        {
+            if(doc_id == matchedLists_[i].postings[j].doc_id)
+            {
+                found.push_back(&matchedLists_[i].postings[j].positions);
+                break;
+            }
+        }
+    }
+
+    // 2. Compare every pair of terms using two pointers
+    int minDist = INT_MAX;
+    for(int a=0; a<found.size(); a++)
+    {
+        for(int b=a+1; b<found.size(); b++)
+        {
+            const auto& first = *found[a];
+            const auto& second = *found[b];
+            size_t i = 0;
+            size_t j = 0;
+            while(i < first.size() && j < second.size())
+            {
+                int dist = std::abs(static_cast<int>(first[i]) - static_cast<int>(second[j]));
+                if(dist > 0 && dist < minDist)
+                    minDist = dist;
+
+                // Move the pointer at the smaller position
+                if(first[i] < second[j])
+                    ++i;
+                else
+                    ++j;
+            }
+        }
+    }
+
+    // Fewer than two terms in the doc means no proximity score
+    if(minDist == INT_MAX)
+        return 0.0;
+    return 1.0 / minDist;
 }
 
 unsigned int Ranker::getRank(const std::map<unsigned int, double>& scores, unsigned int doc_id) const

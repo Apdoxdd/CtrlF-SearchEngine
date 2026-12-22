@@ -17,7 +17,7 @@ class pageRanker
         const std::string& dbPath,
         const std::string& schemaPath,
         double alpha = 0.15,
-        unsigned int maxIterations = 125,
+        unsigned int maxIterations = 50, //From 125
         double tolerance = 1e-6
     );
 
