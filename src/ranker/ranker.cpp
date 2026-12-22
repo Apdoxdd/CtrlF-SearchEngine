@@ -42,8 +42,8 @@ double Ranker::cosineScore(unsigned int doc_id) const
     {
         return 0.0;
     }
-
-    double denominator = queryNorm_ * documentMeta_[doc_id].l2_norm;
+    const double normSmoothing = 20.0;
+    double denominator = queryNorm_ * (documentMeta_[doc_id].l2_norm + normSmoothing);
     double numerator = 0.0;
 
     for(int i = 0; i<matchedLists_.size(); i++)
