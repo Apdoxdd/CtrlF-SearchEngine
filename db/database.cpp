@@ -339,7 +339,10 @@ bool database::saveCrawledPages(
 
 		// one clock reading for the whole batch, every failed url is timed from it
 		const std::int64_t now = nowSeconds();
+		// for urlRetry after
 		const std::int64_t nowMs = nowMilliseconds();
+		// for hostNexrAllow
+		// both use unix time stamp
 
 
 		/* check if hash already exists if so drop row 
@@ -371,7 +374,7 @@ bool database::saveCrawledPages(
     			"RETURNING id;"
 		);
 		// mark a url that had its content the same as another as crawled so we dont keep on crawling it over and over 
-		//
+		/// insert or update allows us to put where not exists instead of inserting blindly
 		SQLite::Statement markCrawled(
     			_db,
     			"UPDATE frontier "

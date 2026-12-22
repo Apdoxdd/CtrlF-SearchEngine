@@ -108,6 +108,7 @@ struct link_graph
 
     // Outgoing edges, represented using graph indexes rather than database IDs.
     std::vector<std::vector<unsigned int>> adjacency;
+    // stores position ids(indeces in the ids vecotr) not original databse ids
 };
 
 //////////////////////////// END: PAGERANK STRUCTS ////////////////////////////////
@@ -126,6 +127,7 @@ public:
 		);
 
 	void checkpoint() noexcept;
+	// WAL checkpoints to flush stuff into db file
 
 	// CRAWLER OPERATIONS 
 	bool saveCrawledPages( 

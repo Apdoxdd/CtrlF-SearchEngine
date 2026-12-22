@@ -6,6 +6,8 @@ CREATE TABLE IF NOT EXISTS hosts (
 	-- 0 = no wait. milliseconds on purpose: with whole seconds a "1 s delay" can really
 	-- be anything from 0 to 1 s
 	nextAllowedAt INTEGER NOT NULL DEFAULT 0
+	-- how many seconds passed till jan 1 1970
+	-- auto matically sclaes to 64 bit if needed
 );
 
 CREATE TABLE IF NOT EXISTS frontier (
@@ -17,6 +19,7 @@ CREATE TABLE IF NOT EXISTS frontier (
 
 	isCrawled INTEGER NOT NULL DEFAULT 0
 		CHECK (isCrawled IN (0, 1)),
+	-- set if crawling succeed, url is downloaded but its content is duplicate, failCount is max so we dont crawl again
 
 	isIndexed INTEGER NOT NULL DEFAULT 0
 		CHECK (isIndexed IN (0, 1)),
@@ -38,6 +41,7 @@ CREATE TABLE IF NOT EXISTS page_links(
 	target_id INTEGER NOT NULL,
 
 	PRIMARY KEY(source_id, target_id),
+	-- same relationship cannot be stored twice
 
 	FOREIGN KEY (source_id) REFERENCES frontier(id) ON DELETE CASCADE,
 	FOREIGN KEY (target_id) REFERENCES frontier(id) ON DELETE CASCADE 
