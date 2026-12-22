@@ -322,6 +322,7 @@ static bool has_blocked_extension(const std::string& path)
 }
 
 
+// converts extracted hyper link into normalized link
 static bool normalize_link(
     const CURLU* base,
     const std::string& href,
@@ -387,6 +388,7 @@ static bool normalize_link(
             break;
         }
 
+	// fragment is something like # 
         curl_url_set(url, CURLUPART_FRAGMENT, nullptr, 0);
 
         if (curl_url_get(url, CURLUPART_HOST, &host, 0) != CURLUE_OK)

@@ -160,11 +160,13 @@ public:
 
 	    // PAGERANK OPERATIONS
     	bool getLinkGraph(link_graph& graph);
+    	// called from pageranker.cpp inside updateRanks()
 
     	bool savePageRanks(
         	const std::vector<std::int64_t>& ids,
         	const std::vector<double>& ranks
     	);
+    	//called from pageranker.cpp after calculating the pageRank
 
     	// QUERY ENGINE OPERATIONS
     	// doc_id = position in 'docs'; idToDoc maps pages.id -> doc_id
@@ -172,6 +174,7 @@ public:
             std::vector<DocumentMeta>& docs,
             std::unordered_map<std::int64_t, unsigned int>& idToDoc
             );
+        //called from engine.cpp
 
     	// one PostingList per distinct term that exists in the index
     	bool getPostingLists(
@@ -179,6 +182,7 @@ public:
             const std::unordered_map<std::int64_t, unsigned int>& idToDoc,
             std::vector<PostingList>& lists
             );
+        //called from engine.cpp
 };
 
 
