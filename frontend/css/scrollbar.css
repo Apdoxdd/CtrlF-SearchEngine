@@ -10,7 +10,14 @@
 .mac-scroll {
     overflow-x: hidden;
     overflow-y: scroll;
-    scrollbar-color: #000 #f3f3f3;   /* fallback for browsers without ::-webkit-scrollbar */
+}
+
+/* Fallback only. Where ::-webkit-scrollbar works, setting scrollbar-color
+   would override the Mac-style bar below. */
+@supports not selector(::-webkit-scrollbar) {
+    .mac-scroll {
+        scrollbar-color: #000 #f3f3f3;
+    }
 }
 
 .mac-scroll::-webkit-scrollbar {

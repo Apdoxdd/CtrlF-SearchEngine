@@ -1,7 +1,8 @@
 // links-panel.js - the "Trending & Popular Results" window.
 //
 // It shows the links from frontend/data/links.json, top to bottom in the
-// same order as in the file. Page markup (home.html):
+// same order as in the file. The first PREVIEW_COUNT are the default view;
+// "View More" swaps in the rest, and "Back" returns. Page markup (home.html):
 //
 //   <section id="trending-panel" class="window">
 //       <header class="window__titlebar"> ... </header>
@@ -22,6 +23,9 @@
     "use strict";
 
     const DEFAULT_PATH = "frontend/data/links.json";
+
+    // How many links the default view shows.
+    const PREVIEW_COUNT = 4;
 
 
     function el(tag, className, text) {
@@ -49,6 +53,8 @@
         body.replaceChildren(root);
 
         let lastKey = "";
+        let showingMore = false;
+        let lastResponse = null;
 
 
         function note(text, isError) {
@@ -109,9 +115,17 @@
                 return;
             }
 
+            const rest = links.slice(PREVIEW_COUNT);
+
+            // The file may have shrunk while the extra links were showing.
+            if (rest.length === 0) {
+                showingMore = false;
+            }
+
             const list = el("ul", "links__list");
 
-            links.forEach((link) => list.appendChild(makeItem(link)));
+            (showingMore ? rest : links.slice(0, PREVIEW_COUNT))
+                .forEach((link) => list.appendChild(makeItem(link)));
 
             root.appendChild(list);
 
@@ -120,6 +134,26 @@
                     `${response.skipped} ${response.skipped === 1 ? "entry was" : "entries were"} skipped: each one needs a url that starts with http:// or https://.`
                 ));
             }
+
+            const button = el("button", "btn links__more",
+                showingMore ? "\u2190 Back" : "View More \u2192");
+            button.type = "button";
+            button.disabled = rest.length === 0;
+
+            if (button.disabled) {
+                button.title = "No more links yet";
+            }
+
+            button.addEventListener("click", () => {
+                showingMore = !showingMore;
+                render(lastResponse);
+                body.scrollTop = 0;
+                root.querySelector(".links__more").focus({ preventScroll: true });
+            });
+
+            const footer = el("div", "links__footer");
+            footer.appendChild(button);
+            root.appendChild(footer);
         }
 
 
@@ -141,6 +175,7 @@
             }
 
             lastKey = key;
+            lastResponse = response;
 
             render(response);
         }
